@@ -60,6 +60,9 @@ src/
     mock-data/             one JSON file per collection
 ```
 
+Each component keeps its class, template and styles in separate `.ts`, `.html` and `.scss`
+files. `src/styles.scss` holds only the theme and classes shared by several components.
+
 Components hold view state only. Rules such as double-booking prevention, check-in
 validation and pricing live in `core/services`.
 

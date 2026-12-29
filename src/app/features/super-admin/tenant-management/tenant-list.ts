@@ -19,36 +19,7 @@ import { TenantFormModal } from './tenant-form-modal';
 @Component({
   selector: 'app-tenant-list',
   imports: [PageHeader, DataTable, TenantFormModal, Icon, CanDirective],
-  template: `
-    <app-page-header heading="Tenants" subtitle="Organisations that own parking locations">
-      <button
-        *appCan="['tenants', 'add']"
-        type="button"
-        class="btn btn-primary"
-        (click)="open(null)"
-      >
-        <app-icon name="plus" [size]="16" /> Add Tenant
-      </button>
-    </app-page-header>
-
-    <app-data-table
-      [rows]="service.tenants()"
-      [columns]="columns"
-      [actions]="actions()"
-      [loading]="store.loading()"
-      [exportName]="permissions.can('tenants', 'export') ? 'tenants' : ''"
-      (action)="handle($event)"
-    />
-
-    @if (dialog(); as d) {
-      <app-tenant-form-modal
-        [tenant]="d.row"
-        [readonly]="d.readonly"
-        (saved)="dialog.set(null)"
-        (closed)="dialog.set(null)"
-      />
-    }
-  `,
+  templateUrl: './tenant-list.html',
 })
 export class TenantList {
   protected readonly service = inject(TenantService);

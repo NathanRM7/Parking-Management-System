@@ -10,26 +10,7 @@ export interface Option {
 @Component({
   selector: 'app-dropdown',
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => Dropdown), multi: true }],
-  template: `
-    <select
-      class="form-select"
-      [id]="inputId()"
-      [class.is-invalid]="invalid()"
-      [disabled]="disabled()"
-      [attr.aria-label]="label() || null"
-      (change)="pick($event)"
-      (blur)="onTouched()"
-    >
-      @if (placeholder(); as text) {
-        <option value="" [selected]="!value()">{{ text }}</option>
-      }
-      @for (option of options(); track option.value) {
-        <option [value]="option.value" [selected]="option.value === value()">
-          {{ option.label }}
-        </option>
-      }
-    </select>
-  `,
+  templateUrl: './dropdown.html',
 })
 export class Dropdown implements ControlValueAccessor {
   readonly options = input.required<Option[]>();

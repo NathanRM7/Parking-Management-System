@@ -37,56 +37,7 @@ interface Person {
 @Component({
   selector: 'app-user-management',
   imports: [PageHeader, DataTable, Modal, EntityForm, Icon, CanDirective],
-  template: `
-    <app-page-header heading="User Management" subtitle="Technicians and customers">
-      <button
-        *appCan="['users', 'add']"
-        type="button"
-        class="btn btn-primary"
-        (click)="dialog.set({ row: null })"
-      >
-        <app-icon name="plus" [size]="16" /> Add
-        {{ tab() === 'employees' ? 'Employee' : 'Customer' }}
-      </button>
-    </app-page-header>
-
-    <div class="btn-group mb-3" role="group" aria-label="User type">
-      @for (item of tabs; track item.id) {
-        <button
-          type="button"
-          class="btn"
-          [class]="tab() === item.id ? 'btn-primary' : 'btn-outline-primary'"
-          (click)="tab.set(item.id)"
-        >
-          {{ item.label }}
-        </button>
-      }
-    </div>
-
-    <app-data-table
-      [rows]="people()"
-      [columns]="columns()"
-      [actions]="actions()"
-      [loading]="store.loading()"
-      [exportName]="permissions.can('users', 'export') ? tab() : ''"
-      (action)="handle($event)"
-    />
-
-    @if (dialog(); as d) {
-      <app-modal
-        [heading]="(d.row ? 'Edit ' : 'Add ') + (tab() === 'employees' ? 'Employee' : 'Customer')"
-        [wide]="true"
-        (closed)="dialog.set(null)"
-      >
-        <app-entity-form
-          [fields]="fields()"
-          [value]="formValue()"
-          (submitted)="save($event)"
-          (cancelled)="dialog.set(null)"
-        />
-      </app-modal>
-    }
-  `,
+  templateUrl: './user-management.html',
 })
 export class UserManagement {
   protected readonly permissions = inject(PermissionService);

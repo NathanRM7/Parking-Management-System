@@ -1,0 +1,18 @@
+<div class="card chart-card">
+  <div class="chart-head">
+    <h3>{{ heading() }}</h3>
+  </div>
+  @for (p of points(); track p.label) {
+    <div class="bar-row" [title]="p.label + ': ' + p.value + ' (' + share(p.value) + '%)'">
+      <span class="bar-label">{{ p.label }}</span>
+      <span class="bar-track">
+        <span
+          class="bar-fill"
+          [style.width.%]="share(p.value)"
+          [style.background]="p.color ?? '#257de0'"
+        ></span>
+      </span>
+      <span class="bar-value">{{ p.value }}</span>
+    </div>
+  }
+</div>

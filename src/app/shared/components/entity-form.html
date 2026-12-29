@@ -1,0 +1,104 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="form-grid">
+    @for (field of fields(); track field.key) {
+      @if (!field.visible || field.visible(current())) {
+        <div
+          class="field"
+          [class.full]="field.full || field.type === 'textarea' || field.type === 'checkboxes'"
+        >
+          <label [for]="idPrefix + field.key" class="form-label">
+            {{ field.label }}
+            @if (field.required && !readonly()) {
+              <span class="text-danger">*</span>
+            }
+          </label>
+          <div class="field-control">
+            @switch (field.type) {
+              @case ('select') {
+                <app-dropdown
+                  [inputId]="idPrefix + field.key"
+                  [formControlName]="field.key"
+                  [options]="field.options!(current())"
+                  [placeholder]="field.required ? 'Select…' : 'None'"
+                  [invalid]="!!error(field)"
+                  (selected)="reset(field)"
+                />
+              }
+              @case ('textarea') {
+                <textarea
+                  class="form-control"
+                  rows="2"
+                  [id]="idPrefix + field.key"
+                  [formControlName]="field.key"
+                  [class.is-invalid]="error(field)"
+                ></textarea>
+              }
+              @case ('toggle') {
+                <div class="form-check form-switch">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    [id]="idPrefix + field.key"
+                    [formControlName]="field.key"
+                  />
+                </div>
+              }
+              @case ('checkboxes') {
+                <div class="check-list" [id]="idPrefix + field.key">
+                  @for (option of field.options!(current()); track option.value) {
+                    <label class="form-check">
+                      <input
+                        type="checkbox"
+                        class="form-check-input"
+                        [checked]="isChecked(field.key, option.value)"
+                        [disabled]="form.controls[field.key].disabled"
+                        (change)="toggle(field.key, option.value)"
+                      />
+                      {{ option.label }}
+                    </label>
+                  } @empty {
+                    <span class="text-muted">Nothing to choose from.</span>
+                  }
+                </div>
+              }
+              @default {
+                <input
+                  class="form-control"
+                  [type]="field.type"
+                  [id]="idPrefix + field.key"
+                  [formControlName]="field.key"
+                  [attr.min]="field.min ?? null"
+                  [attr.max]="field.max ?? null"
+                  [attr.autocomplete]="field.type === 'password' ? 'new-password' : 'off'"
+                  [class.is-invalid]="error(field)"
+                />
+              }
+            }
+            @if (field.action && !readonly()) {
+              <button
+                type="button"
+                class="btn btn-outline-primary text-nowrap"
+                (click)="field.action.run()"
+              >
+                <app-icon name="plus" [size]="16" /> {{ field.action.label }}
+              </button>
+            }
+          </div>
+          @if (error(field); as message) {
+            <div class="field-error">{{ message }}</div>
+          } @else if (field.hint && !readonly()) {
+            <div class="form-text">{{ field.hint }}</div>
+          }
+        </div>
+      }
+    }
+  </div>
+  <div class="form-actions">
+    <button type="button" class="btn btn-light" (click)="cancelled.emit()">
+      {{ readonly() ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readonly()) {
+      <button type="submit" class="btn btn-primary">{{ submitLabel() }}</button>
+    }
+  </div>
+</form>

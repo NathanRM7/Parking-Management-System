@@ -5,9 +5,6 @@ import { GateQueue } from '../gate/gate-queue';
 @Component({
   selector: 'app-check-in',
   imports: [PageHeader, GateQueue],
-  template: `
-    <app-page-header heading="Check In" subtitle="Today's arrivals" />
-    <app-gate-queue mode="in" />
-  `,
+  templateUrl: './check-in.html',
 })
 export class CheckIn {}

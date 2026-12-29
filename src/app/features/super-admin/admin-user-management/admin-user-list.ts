@@ -24,42 +24,7 @@ import { CanDirective } from '../../../shared/directives/can.directive';
 @Component({
   selector: 'app-admin-user-list',
   imports: [PageHeader, DataTable, Modal, EntityForm, Icon, CanDirective],
-  template: `
-    <app-page-header heading="Admin Users" subtitle="Each admin manages one tenant">
-      <button
-        *appCan="['admin-users', 'add']"
-        type="button"
-        class="btn btn-primary"
-        (click)="dialog.set({ row: null })"
-      >
-        <app-icon name="plus" [size]="16" /> Add Admin
-      </button>
-    </app-page-header>
-
-    <app-data-table
-      [rows]="admins()"
-      [columns]="columns"
-      [actions]="actions()"
-      [loading]="store.loading()"
-      [exportName]="permissions.can('admin-users', 'export') ? 'admin-users' : ''"
-      (action)="handle($event)"
-    />
-
-    @if (dialog(); as d) {
-      <app-modal
-        [heading]="d.row ? 'Edit Admin' : 'Add Admin'"
-        [wide]="true"
-        (closed)="dialog.set(null)"
-      >
-        <app-entity-form
-          [fields]="fields()"
-          [value]="formValue()"
-          (submitted)="save($event)"
-          (cancelled)="dialog.set(null)"
-        />
-      </app-modal>
-    }
-  `,
+  templateUrl: './admin-user-list.html',
 })
 export class AdminUserList {
   protected readonly permissions = inject(PermissionService);

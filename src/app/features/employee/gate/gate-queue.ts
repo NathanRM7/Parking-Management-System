@@ -14,30 +14,7 @@ import { BookingVerification } from './booking-verification';
 @Component({
   selector: 'app-gate-queue',
   imports: [DataTable, Modal, BookingVerification],
-  template: `
-    <form class="card card-body mb-3" (submit)="$event.preventDefault(); find(manual.value)">
-      <label class="form-label" for="gate-id">Find by Booking ID</label>
-      <div class="input-group dropdown-narrow">
-        <input #manual id="gate-id" class="form-control" autocomplete="off" />
-        <button type="submit" class="btn btn-outline-primary">Find</button>
-      </div>
-    </form>
-
-    <app-data-table
-      [rows]="rows()"
-      [columns]="columns"
-      [actions]="actions()"
-      [loading]="store.loading()"
-      [emptyMessage]="mode() === 'in' ? 'No pending check-ins today.' : 'No vehicles are inside.'"
-      (action)="openId.set($event.row.id)"
-    />
-
-    @if (openId(); as id) {
-      <app-modal heading="Verify Booking" (closed)="openId.set(null)">
-        <app-booking-verification [bookingId]="id" />
-      </app-modal>
-    }
-  `,
+  templateUrl: './gate-queue.html',
 })
 export class GateQueue {
   readonly mode = input.required<'in' | 'out'>();

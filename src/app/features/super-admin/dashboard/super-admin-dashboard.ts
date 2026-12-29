@@ -10,34 +10,7 @@ import { BarList, ChartPoint } from '../../../shared/components/charts';
 @Component({
   selector: 'app-super-admin-dashboard',
   imports: [PageHeader, StatCard, BarList],
-  template: `
-    <app-page-header heading="Dashboard" subtitle="Platform overview" />
-    <div class="stat-grid">
-      <app-stat-card label="Total Tenants" icon="building-2" [value]="tenants.tenants().length" />
-      <app-stat-card
-        label="Total Sub-Tenants"
-        icon="network"
-        [value]="subTenants.subTenants().length"
-      />
-      <app-stat-card
-        label="Parking Locations"
-        icon="map-pin"
-        [value]="locations.locations().length"
-      />
-      <app-stat-card label="Admin Users" icon="shield-check" [value]="adminCount()" />
-      <app-stat-card
-        label="Total Parking Slots"
-        icon="square-parking"
-        [value]="slots.slots().length"
-      />
-      <app-stat-card label="Active Tenants" icon="circle-check" [value]="active()" />
-      <app-stat-card label="Inactive Tenants" icon="ban" [value]="inactive()" />
-    </div>
-    <div class="chart-grid">
-      <app-bar-list heading="Tenants by status" [points]="statusPoints()" />
-      <app-bar-list heading="Parking slots by tenant" [points]="slotPoints()" />
-    </div>
-  `,
+  templateUrl: './super-admin-dashboard.html',
 })
 export class SuperAdminDashboard {
   protected readonly tenants = inject(TenantService);

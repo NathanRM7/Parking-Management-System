@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.stat-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem;
+  height: 100%;
+}
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 0.5rem;
+  background: #e8effc;
+  color: var(--app-primary);
+  display: grid;
+  place-items: center;
+}
+.stat-label {
+  color: var(--app-muted);
+  font-size: 0.8rem;
+}
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}

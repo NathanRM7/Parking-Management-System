@@ -4,6 +4,6 @@ import { AppShell } from '../app-shell';
 @Component({
   selector: 'app-customer-layout',
   imports: [AppShell],
-  template: '<app-shell theme="customer" />',
+  templateUrl: './customer-layout.html',
 })
 export class CustomerLayout {}

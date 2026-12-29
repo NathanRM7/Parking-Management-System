@@ -1,0 +1,39 @@
+<app-page-header heading="Sub-Tenants" subtitle="Optional units under a tenant">
+  <button
+    *appCan="['sub-tenants', 'add']"
+    type="button"
+    class="btn btn-primary"
+    (click)="open(null)"
+  >
+    <app-icon name="plus" [size]="16" /> Add Sub-Tenant
+  </button>
+</app-page-header>
+
+<app-data-table
+  [rows]="service.subTenants()"
+  [columns]="columns"
+  [actions]="actions()"
+  [loading]="store.loading()"
+  emptyMessage="No sub-tenants yet. Tenants can operate without them."
+  [exportName]="permissions.can('sub-tenants', 'export') ? 'sub-tenants' : ''"
+  (action)="handle($event)"
+/>
+
+@if (dialog(); as d) {
+  <app-modal
+    [heading]="d.readonly ? 'Sub-Tenant Details' : d.row ? 'Edit Sub-Tenant' : 'Add Sub-Tenant'"
+    [wide]="true"
+    (closed)="dialog.set(null)"
+  >
+    <app-entity-form
+      [fields]="fields()"
+      [value]="d.row ?? defaults"
+      [readonly]="d.readonly"
+      (submitted)="save($event)"
+      (cancelled)="dialog.set(null)"
+    />
+  </app-modal>
+}
+@if (creatingTenant()) {
+  <app-tenant-form-modal (saved)="tenantCreated($event)" (closed)="creatingTenant.set(false)" />
+}

@@ -28,37 +28,7 @@ const isUpcoming = (b: Booking): boolean =>
 @Component({
   selector: 'app-booking-history',
   imports: [PageHeader, DataTable, Modal, BookingConfirmation],
-  template: `
-    <app-page-header heading="My Bookings" subtitle="Upcoming and past parking" />
-    <div class="btn-group mb-3" role="group" aria-label="Which bookings">
-      @for (item of views; track item.id) {
-        <button
-          type="button"
-          class="btn"
-          [class]="view() === item.id ? 'btn-primary' : 'btn-outline-primary'"
-          (click)="view.set(item.id)"
-        >
-          {{ item.label }}
-        </button>
-      }
-    </div>
-
-    <app-data-table
-      [rows]="rows()"
-      [columns]="columns"
-      [actions]="actions()"
-      [loading]="store.loading()"
-      emptyMessage="No bookings here yet."
-      [exportName]="permissions.can('booking-history', 'export') ? 'my-bookings' : ''"
-      (action)="handle($event)"
-    />
-
-    @if (viewing(); as booking) {
-      <app-modal heading="Booking Details" [wide]="true" (closed)="viewingId.set(null)">
-        <app-booking-confirmation [booking]="booking" />
-      </app-modal>
-    }
-  `,
+  templateUrl: './booking-history.html',
 })
 export class BookingHistory {
   protected readonly permissions = inject(PermissionService);

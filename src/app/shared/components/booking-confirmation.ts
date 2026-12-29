@@ -11,55 +11,8 @@ import { Icon } from './icon';
 @Component({
   selector: 'app-booking-confirmation',
   imports: [StatusBadge, Icon],
-  template: `
-    <div class="confirmation">
-      <div class="qr-panel">
-        @if (qr()) {
-          <img
-            [src]="qr()"
-            width="220"
-            height="220"
-            [alt]="'QR code for booking ' + booking().id"
-          />
-        } @else {
-          <div class="spinner-border text-primary" role="status"></div>
-        }
-        <code>{{ booking().id }}</code>
-        <app-status-badge [value]="booking().status" />
-      </div>
-      <dl class="details">
-        @for (row of details(); track row[0]) {
-          <dt>{{ row[0] }}</dt>
-          <dd>{{ row[1] }}</dd>
-        }
-      </dl>
-    </div>
-
-    <div class="form-actions">
-      @if (qr() && isLive()) {
-        <a class="btn btn-outline-secondary" [href]="qr()" [download]="booking().id + '.png'">
-          <app-icon name="download" [size]="16" /> Download QR
-        </a>
-        <button type="button" class="btn btn-outline-secondary" (click)="preview()">
-          <app-icon name="eye" [size]="16" /> {{ previewHtml() ? 'Hide' : 'Preview' }} email
-        </button>
-        <button
-          type="button"
-          class="btn btn-outline-primary"
-          [disabled]="!booking().customerEmail"
-          (click)="send()"
-        >
-          <app-icon name="mail" [size]="16" /> Send email
-        </button>
-      }
-      <ng-content />
-    </div>
-
-    @if (previewHtml(); as html) {
-      <iframe class="email-preview" title="Email preview" sandbox="" [srcdoc]="html"></iframe>
-    }
-  `,
-  styles: ':host { display: block; }',
+  templateUrl: './booking-confirmation.html',
+  styleUrl: './booking-confirmation.scss',
 })
 export class BookingConfirmation implements OnInit {
   readonly booking = input.required<Booking>();

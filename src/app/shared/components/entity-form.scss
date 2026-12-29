@@ -1,0 +1,18 @@
+.field-control {
+  display: flex;
+  gap: 0.5rem;
+  > :first-child {
+    flex: 1;
+  }
+}
+.field-control .form-switch > input {
+  flex: none;
+}
+.check-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  .form-check {
+    margin: 0;
+  }
+}

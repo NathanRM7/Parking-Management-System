@@ -11,44 +11,7 @@ import { DateTimePipe, MoneyPipe } from '../../../shared/pipes/format.pipes';
 @Component({
   selector: 'app-customer-dashboard',
   imports: [PageHeader, StatCard, StatusBadge, EmptyState, RouterLink, DateTimePipe, MoneyPipe],
-  template: `
-    <app-page-header
-      [heading]="'Welcome, ' + (auth.user()?.name ?? '')"
-      subtitle="Your parking at a glance"
-    >
-      @if (permissions.can('booking', 'add')) {
-        <a class="btn btn-primary" routerLink="/customer/book">Book a slot</a>
-      }
-    </app-page-header>
-    <div class="stat-grid">
-      <app-stat-card label="Upcoming Bookings" icon="calendar-check" [value]="upcoming().length" />
-      <app-stat-card label="Total Bookings" icon="history" [value]="bookings.visible().length" />
-      <app-stat-card
-        label="Parking Locations"
-        icon="map-pin"
-        [value]="locations.bookable().length"
-      />
-      <app-stat-card label="Slots Free Now" icon="square-parking" [value]="free()" />
-    </div>
-    <h2 class="section-title">Upcoming bookings</h2>
-    <div class="list-group">
-      @for (b of upcoming(); track b.id) {
-        <div class="list-group-item d-flex flex-wrap gap-2 align-items-center">
-          <div class="me-auto">
-            <strong>{{ locations.nameOf(b.locationId) }}</strong> · Slot
-            {{ slots.numberOf(b.slotId) }}
-            <div class="text-muted small">
-              {{ b.id }} · {{ b.entryAt | dateTime }} – {{ b.expectedExitAt | dateTime }}
-            </div>
-          </div>
-          <span>{{ b.amount | money }}</span>
-          <app-status-badge [value]="b.status" />
-        </div>
-      } @empty {
-        <app-empty-state message="No upcoming bookings." icon="calendar-check" />
-      }
-    </div>
-  `,
+  templateUrl: './customer-dashboard.html',
 })
 export class CustomerDashboard {
   protected readonly auth = inject(AuthService);

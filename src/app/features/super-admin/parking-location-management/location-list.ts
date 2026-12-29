@@ -28,43 +28,7 @@ import { CanDirective } from '../../../shared/directives/can.directive';
 @Component({
   selector: 'app-location-list',
   imports: [PageHeader, DataTable, Modal, EntityForm, Icon, CanDirective],
-  template: `
-    <app-page-header heading="Parking Locations" subtitle="Sites and their capacity">
-      <button
-        *appCan="['locations', 'add']"
-        type="button"
-        class="btn btn-primary"
-        (click)="open(null)"
-      >
-        <app-icon name="plus" [size]="16" /> Add Location
-      </button>
-    </app-page-header>
-
-    <app-data-table
-      [rows]="service.visible()"
-      [columns]="columns"
-      [actions]="actions()"
-      [loading]="store.loading()"
-      [exportName]="permissions.can('locations', 'export') ? 'parking-locations' : ''"
-      (action)="handle($event)"
-    />
-
-    @if (dialog(); as d) {
-      <app-modal
-        [heading]="d.readonly ? 'Location Details' : d.row ? 'Edit Location' : 'Add Location'"
-        [wide]="true"
-        (closed)="dialog.set(null)"
-      >
-        <app-entity-form
-          [fields]="fields()"
-          [value]="d.row ?? defaults()"
-          [readonly]="d.readonly"
-          (submitted)="save($event)"
-          (cancelled)="dialog.set(null)"
-        />
-      </app-modal>
-    }
-  `,
+  templateUrl: './location-list.html',
 })
 export class LocationList {
   protected readonly service = inject(ParkingLocationService);

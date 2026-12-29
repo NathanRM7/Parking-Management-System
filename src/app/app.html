@@ -1,0 +1,10 @@
+@if (store.loading()) {
+  <div class="app-loading">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading</span>
+    </div>
+  </div>
+}
+<router-outlet />
+<app-confirm-dialog />
+<app-toast-container />

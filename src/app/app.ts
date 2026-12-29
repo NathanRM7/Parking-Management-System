@@ -7,18 +7,8 @@ import { ConfirmDialog } from './shared/dialogs/confirm-dialog';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, ToastContainer, ConfirmDialog],
-  template: `
-    @if (store.loading()) {
-      <div class="app-loading">
-        <div class="spinner-border text-primary" role="status">
-          <span class="visually-hidden">Loading</span>
-        </div>
-      </div>
-    }
-    <router-outlet />
-    <app-confirm-dialog />
-    <app-toast-container />
-  `,
+  templateUrl: './app.html',
+  styleUrl: './app.scss',
 })
 export class App {
   protected readonly store = inject(DataStore);

@@ -19,54 +19,8 @@ export const SLOT_STATUSES: { status: SlotDisplayStatus; icon: string; color: st
 @Component({
   selector: 'app-parking-grid',
   imports: [Icon, EmptyState],
-  template: `
-    <ul class="legend">
-      @for (item of statuses; track item.status) {
-        <li>
-          <span class="swatch" [class]="'slot-' + item.status.toLowerCase()">
-            <app-icon [name]="item.icon" [size]="11" />
-          </span>
-          {{ label(item.status) }}
-        </li>
-      }
-      <li><app-icon name="bike" [size]="16" /> Bike</li>
-      <li><app-icon name="car" [size]="16" /> Car</li>
-    </ul>
-
-    @for (floor of floors(); track floor.name) {
-      @if (floor.name) {
-        <h4 class="floor-title">{{ floor.name }}</h4>
-      }
-      <div class="slot-grid">
-        @for (item of floor.slots; track item.slot.id) {
-          <button
-            type="button"
-            class="slot"
-            [class]="
-              'slot slot-' +
-              item.status.toLowerCase() +
-              ' slot-type-' +
-              item.slot.type.toLowerCase()
-            "
-            [class.selected]="item.slot.id === selectedId()"
-            [disabled]="availableOnly() && item.status !== 'AVAILABLE'"
-            [attr.aria-pressed]="availableOnly() ? item.slot.id === selectedId() : null"
-            [attr.aria-label]="
-              label(item.slot.type) + ' slot ' + item.slot.slotNumber + ', ' + label(item.status)
-            "
-            (click)="slotClick.emit(item)"
-          >
-            <app-icon [name]="item.slot.type === 'BIKE' ? 'bike' : 'car'" [size]="22" />
-            <strong>{{ item.slot.slotNumber }}</strong>
-            <small>{{ label(item.status) }}</small>
-          </button>
-        }
-      </div>
-    } @empty {
-      <app-empty-state message="No slots to show." icon="square-parking" />
-    }
-  `,
-  styles: ':host { display: block; }',
+  templateUrl: './parking-grid.html',
+  styleUrl: './parking-grid.scss',
 })
 export class ParkingGrid {
   readonly slots = input.required<GridSlot[]>();

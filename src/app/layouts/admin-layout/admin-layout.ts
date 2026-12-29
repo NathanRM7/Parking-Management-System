@@ -5,6 +5,6 @@ import { AppShell } from '../app-shell';
 @Component({
   selector: 'app-admin-layout',
   imports: [AppShell],
-  template: '<app-shell theme="staff" />',
+  templateUrl: './admin-layout.html',
 })
 export class AdminLayout {}

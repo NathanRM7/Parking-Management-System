@@ -22,42 +22,7 @@ import { CanDirective } from '../../../shared/directives/can.directive';
 @Component({
   selector: 'app-module-list',
   imports: [PageHeader, DataTable, Modal, EntityForm, Icon, CanDirective],
-  template: `
-    <app-page-header heading="Modules" subtitle="Screens that can be assigned to users">
-      <button
-        *appCan="['modules', 'add']"
-        type="button"
-        class="btn btn-primary"
-        (click)="dialog.set({ row: null })"
-      >
-        <app-icon name="plus" [size]="16" /> Add Module
-      </button>
-    </app-page-header>
-
-    <app-data-table
-      [rows]="service.modules()"
-      [columns]="columns"
-      [actions]="actions()"
-      [loading]="store.loading()"
-      [pageSize]="12"
-      (action)="handle($event)"
-    />
-
-    @if (dialog(); as d) {
-      <app-modal
-        [heading]="d.row ? 'Edit Module' : 'Add Module'"
-        [wide]="true"
-        (closed)="dialog.set(null)"
-      >
-        <app-entity-form
-          [fields]="fields()"
-          [value]="d.row ?? defaults"
-          (submitted)="save($event)"
-          (cancelled)="dialog.set(null)"
-        />
-      </app-modal>
-    }
-  `,
+  templateUrl: './module-list.html',
 })
 export class ModuleList {
   protected readonly service = inject(ModuleService);

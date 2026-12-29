@@ -1,0 +1,8 @@
+.app-loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fffc;
+  z-index: 100;
+}

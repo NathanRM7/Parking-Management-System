@@ -1,0 +1,32 @@
+<app-page-header
+  heading="Pricing"
+  subtitle="A duration is charged at the smallest slab that covers it"
+>
+  <button
+    *appCan="['pricing', 'add']"
+    type="button"
+    class="btn btn-primary"
+    (click)="dialog.set({ row: null })"
+  >
+    <app-icon name="plus" [size]="16" /> Add Slab
+  </button>
+</app-page-header>
+
+<app-data-table
+  [rows]="service.slabs()"
+  [columns]="columns"
+  [actions]="actions()"
+  [loading]="store.loading()"
+  (action)="handle($event)"
+/>
+
+@if (dialog(); as d) {
+  <app-modal [heading]="d.row ? 'Edit Slab' : 'Add Slab'" (closed)="dialog.set(null)">
+    <app-entity-form
+      [fields]="fields"
+      [value]="d.row ?? defaults"
+      (submitted)="save($event)"
+      (cancelled)="dialog.set(null)"
+    />
+  </app-modal>
+}

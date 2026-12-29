@@ -12,59 +12,8 @@ import { DateTimePipe, LabelPipe, MoneyPipe } from '../../../shared/pipes/format
 @Component({
   selector: 'app-booking-verification',
   imports: [StatusBadge, Icon, DateTimePipe, LabelPipe, MoneyPipe],
-  template: `
-    @if (booking(); as b) {
-      <dl class="details">
-        <dt>Booking ID</dt>
-        <dd>{{ b.id }} <app-status-badge [value]="b.status" /></dd>
-        <dt>Customer</dt>
-        <dd>{{ b.customerName }} · {{ b.customerPhone }}</dd>
-        <dt>Vehicle</dt>
-        <dd>{{ b.vehicleType | label }} · {{ b.vehicleNumber }}</dd>
-        <dt>Location</dt>
-        <dd>{{ locations.nameOf(b.locationId) }}</dd>
-        <dt>Assigned slot</dt>
-        <dd>
-          {{ slots.numberOf(b.slotId) }}
-          @if (slotStatus(); as status) {
-            <app-status-badge [value]="status" />
-          }
-        </dd>
-        <dt>Booked</dt>
-        <dd>{{ b.entryAt | dateTime }} – {{ b.expectedExitAt | dateTime }}</dd>
-        <dt>Actual entry</dt>
-        <dd>{{ b.actualEntryAt | dateTime }}</dd>
-        <dt>Actual exit</dt>
-        <dd>{{ b.actualExitAt | dateTime }}</dd>
-        <dt>Amount</dt>
-        <dd>{{ b.amount | money }}</dd>
-      </dl>
-
-      @if (problem(); as message) {
-        <div class="alert alert-warning" role="alert">{{ message }}</div>
-      }
-
-      <div class="form-actions">
-        <button
-          type="button"
-          class="btn btn-success btn-lg"
-          [disabled]="busy() || !!inProblem() || !canCheckIn()"
-          (click)="checkIn()"
-        >
-          <app-icon name="log-in" /> Check IN
-        </button>
-        <button
-          type="button"
-          class="btn btn-danger btn-lg"
-          [disabled]="busy() || !!outProblem() || !canCheckOut()"
-          (click)="checkOut()"
-        >
-          <app-icon name="log-out" /> Check OUT
-        </button>
-      </div>
-    }
-  `,
-  styles: ':host { display: block; }',
+  templateUrl: './booking-verification.html',
+  styleUrl: './booking-verification.scss',
 })
 export class BookingVerification {
   readonly bookingId = input.required<string>();

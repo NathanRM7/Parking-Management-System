@@ -38,6 +38,7 @@ const nextSlotTime = (): Date => new Date(Math.ceil(Date.now() / 300_000) * 300_
     RouterLink,
   ],
   templateUrl: './booking-screen.html',
+  styleUrl: './booking-screen.scss',
 })
 export class BookingScreen {
   /** Optional query parameters used by "Book" links. */

@@ -1,0 +1,51 @@
+<app-page-header heading="Parking Slots" subtitle="Slot types, floors and availability">
+  <button
+    *appCan="['parking-slots', 'edit']"
+    type="button"
+    class="btn btn-outline-primary"
+    (click)="configuring.set(true)"
+  >
+    <app-icon name="settings-2" [size]="16" /> Configure Totals
+  </button>
+  <button
+    *appCan="['parking-slots', 'add']"
+    type="button"
+    class="btn btn-primary"
+    (click)="dialog.set({ row: null })"
+  >
+    <app-icon name="plus" [size]="16" /> Add Slot
+  </button>
+</app-page-header>
+
+<app-data-table
+  [rows]="service.visible()"
+  [columns]="columns"
+  [actions]="actions()"
+  [loading]="store.loading()"
+  [exportName]="permissions.can('parking-slots', 'export') ? 'parking-slots' : ''"
+  (action)="handle($event)"
+/>
+
+@if (dialog(); as d) {
+  <app-modal [heading]="d.row ? 'Edit Slot' : 'Add Slot'" (closed)="dialog.set(null)">
+    <app-entity-form
+      [fields]="fields()"
+      [value]="d.row ?? defaults"
+      (submitted)="save($event)"
+      (cancelled)="dialog.set(null)"
+    />
+  </app-modal>
+}
+@if (configuring()) {
+  <app-modal heading="Configure Slot Totals" (closed)="configuring.set(false)">
+    <p class="text-muted">
+      Slots are added or removed until the location has exactly these numbers.
+    </p>
+    <app-entity-form
+      [fields]="configFields"
+      submitLabel="Apply"
+      (submitted)="configure($event)"
+      (cancelled)="configuring.set(false)"
+    />
+  </app-modal>
+}

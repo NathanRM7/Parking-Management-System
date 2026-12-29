@@ -10,35 +10,7 @@ import { SLOT_STATUSES } from '../../../shared/components/parking-grid';
 @Component({
   selector: 'app-admin-dashboard',
   imports: [PageHeader, StatCard, BarList, ColumnChart],
-  template: `
-    <app-page-header heading="Dashboard" subtitle="Live parking operations" />
-    <div class="stat-grid">
-      <app-stat-card
-        label="Total Parking Slots"
-        icon="square-parking"
-        [value]="statuses().length"
-      />
-      <app-stat-card label="Available Slots" icon="check" [value]="count('AVAILABLE')" />
-      <app-stat-card label="Occupied Slots" icon="car" [value]="count('OCCUPIED')" />
-      <app-stat-card label="Reserved Slots" icon="clock" [value]="count('RESERVED')" />
-      <app-stat-card label="Maintenance Slots" icon="wrench" [value]="count('MAINTENANCE')" />
-      <app-stat-card
-        label="Total Bookings"
-        icon="calendar-check"
-        [value]="bookings.visible().length"
-      />
-      <app-stat-card label="Today's Bookings" icon="calendar-plus" [value]="today()" />
-      <app-stat-card
-        label="Active Locations"
-        icon="map-pin"
-        [value]="locations.bookable().length"
-      />
-    </div>
-    <div class="chart-grid">
-      <app-bar-list heading="Slot status right now" [points]="statusPoints()" />
-      <app-column-chart heading="Bookings by entry date (last 7 days)" [points]="daily()" />
-    </div>
-  `,
+  templateUrl: './admin-dashboard.html',
 })
 export class AdminDashboard {
   protected readonly bookings = inject(BookingService);

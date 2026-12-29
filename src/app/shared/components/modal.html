@@ -1,0 +1,9 @@
+<dialog #dialog [class.wide]="wide()" [attr.aria-label]="heading()" (cancel)="cancel($event)">
+  <header>
+    <h2>{{ heading() }}</h2>
+    <button type="button" class="btn-icon" aria-label="Close" (click)="closed.emit()">
+      <app-icon name="x" />
+    </button>
+  </header>
+  <div class="body"><ng-content /></div>
+</dialog>

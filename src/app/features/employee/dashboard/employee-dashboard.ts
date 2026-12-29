@@ -11,27 +11,7 @@ import { Column, DataTable } from '../../../shared/components/data-table';
 @Component({
   selector: 'app-employee-dashboard',
   imports: [PageHeader, StatCard, DataTable],
-  template: `
-    <app-page-header heading="Dashboard" [subtitle]="'Your locations: ' + locationNames()" />
-    <div class="stat-grid">
-      <app-stat-card
-        label="Today's Assigned Bookings"
-        icon="calendar-check"
-        [value]="todays().length"
-      />
-      <app-stat-card label="Vehicles Inside" icon="car" [value]="inside()" />
-      <app-stat-card label="Checked Out Today" icon="log-out" [value]="checkedOut()" />
-      <app-stat-card label="Available Slots" icon="square-parking" [value]="available()" />
-      <app-stat-card label="Pending Check-ins" icon="clock" [value]="pending()" />
-    </div>
-    <h2 class="section-title">Today's bookings</h2>
-    <app-data-table
-      [rows]="todays()"
-      [columns]="columns"
-      [loading]="store.loading()"
-      emptyMessage="No bookings for today."
-    />
-  `,
+  templateUrl: './employee-dashboard.html',
 })
 export class EmployeeDashboard {
   protected readonly store = inject(DataStore);

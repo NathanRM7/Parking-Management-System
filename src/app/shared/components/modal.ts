@@ -8,17 +8,8 @@ import { Icon } from './icon';
 @Component({
   selector: 'app-modal',
   imports: [Icon],
-  template: `
-    <dialog #dialog [class.wide]="wide()" [attr.aria-label]="heading()" (cancel)="cancel($event)">
-      <header>
-        <h2>{{ heading() }}</h2>
-        <button type="button" class="btn-icon" aria-label="Close" (click)="closed.emit()">
-          <app-icon name="x" />
-        </button>
-      </header>
-      <div class="body"><ng-content /></div>
-    </dialog>
-  `,
+  templateUrl: './modal.html',
+  styleUrl: './modal.scss',
 })
 export class Modal {
   readonly heading = input.required<string>();

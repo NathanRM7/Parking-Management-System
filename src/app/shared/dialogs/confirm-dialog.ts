@@ -29,26 +29,7 @@ export class ConfirmService {
 @Component({
   selector: 'app-confirm-dialog',
   imports: [Modal],
-  template: `
-    @if (confirm.request(); as r) {
-      <app-modal [heading]="r.title" (closed)="confirm.answer(false)">
-        <p>{{ r.message }}</p>
-        <div class="form-actions">
-          <button type="button" class="btn btn-light" (click)="confirm.answer(false)">
-            Cancel
-          </button>
-          <button
-            type="button"
-            class="btn"
-            [class]="r.danger ? 'btn-danger' : 'btn-primary'"
-            (click)="confirm.answer(true)"
-          >
-            {{ r.confirmText ?? 'Confirm' }}
-          </button>
-        </div>
-      </app-modal>
-    }
-  `,
+  templateUrl: './confirm-dialog.html',
 })
 export class ConfirmDialog {
   protected readonly confirm = inject(ConfirmService);

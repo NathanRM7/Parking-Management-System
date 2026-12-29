@@ -1,0 +1,16 @@
+.login-card {
+  width: min(380px, 100%);
+  padding: 2rem;
+  h1 {
+    margin: 1rem 0;
+  }
+  .brand {
+    padding: 0;
+    color: var(--app-primary);
+  }
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}

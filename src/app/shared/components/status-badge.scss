@@ -1,0 +1,34 @@
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #ececec;
+  color: #444;
+}
+.status-active,
+.status-available,
+.status-confirmed {
+  background: #e1f6e4;
+  color: #006c10;
+}
+.status-pending,
+.status-reserved {
+  background: #fdf0d0;
+  color: #7a5200;
+}
+.status-occupied,
+.status-cancelled {
+  background: #fbe3e3;
+  color: #a42324;
+}
+.status-maintenance {
+  background: #fde8dd;
+  color: #99420f;
+}
+.status-checked_in {
+  background: #e0ecfc;
+  color: #174da9;
+}

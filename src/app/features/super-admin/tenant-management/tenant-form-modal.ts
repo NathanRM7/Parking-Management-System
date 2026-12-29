@@ -22,17 +22,7 @@ const FIELDS: FieldConfig[] = [
 @Component({
   selector: 'app-tenant-form-modal',
   imports: [Modal, EntityForm],
-  template: `
-    <app-modal [heading]="heading()" [wide]="true" (closed)="closed.emit()">
-      <app-entity-form
-        [fields]="fields"
-        [value]="tenant() ?? defaults"
-        [readonly]="readonly()"
-        (submitted)="save($event)"
-        (cancelled)="closed.emit()"
-      />
-    </app-modal>
-  `,
+  templateUrl: './tenant-form-modal.html',
 })
 export class TenantFormModal {
   readonly tenant = input<Tenant | null>(null);

@@ -1,0 +1,9 @@
+<app-modal [heading]="heading()" [wide]="true" (closed)="closed.emit()">
+  <app-entity-form
+    [fields]="fields"
+    [value]="tenant() ?? defaults"
+    [readonly]="readonly()"
+    (submitted)="save($event)"
+    (cancelled)="closed.emit()"
+  />
+</app-modal>

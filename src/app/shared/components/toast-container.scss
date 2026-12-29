@@ -1,0 +1,26 @@
+.toast-item {
+  position: fixed;
+  inset: auto 16px 16px auto;
+  margin: 0;
+  border: 1px solid var(--app-border);
+  border-left: 4px solid var(--app-primary);
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 0 8px 24px #00000026;
+  padding: 0.6rem 0.75rem;
+  width: min(360px, calc(100vw - 2rem));
+  &:popover-open {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  span {
+    flex: 1;
+  }
+  &.toast-success {
+    border-left-color: #0aac23;
+  }
+  &.toast-error {
+    border-left-color: #dc3c3d;
+  }
+}

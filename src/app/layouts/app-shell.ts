@@ -17,86 +17,8 @@ import { ConfirmService } from '../shared/dialogs/confirm-dialog';
     '(document:click)': 'profileOpen.set(false)',
     '(document:keydown.escape)': 'profileOpen.set(false); menuOpen.set(false)',
   },
-  template: `
-    <div class="shell" [class.menu-open]="menuOpen()" [class]="'theme-' + theme()">
-      <aside class="sidebar">
-        <div class="brand"><app-icon name="square-parking" [size]="24" /> Smart Parking</div>
-        <nav aria-label="Main">
-          @for (section of permissions.menu(); track section.title) {
-            <div class="nav-section">{{ section.title }}</div>
-            @for (item of section.items; track item.id) {
-              <a [routerLink]="item.path" routerLinkActive="active" (click)="menuOpen.set(false)">
-                <app-icon [name]="item.icon" /> {{ item.name }}
-              </a>
-            }
-          }
-        </nav>
-      </aside>
-      <div class="backdrop" (click)="menuOpen.set(false)"></div>
-
-      <div class="main">
-        <header class="topbar">
-          <button
-            type="button"
-            class="btn-icon menu-toggle"
-            aria-label="Open menu"
-            (click)="menuOpen.set(true)"
-          >
-            <app-icon name="menu" [size]="22" />
-          </button>
-          <span class="topbar-title">{{ tenantName() }}</span>
-          <div class="profile" (click)="$event.stopPropagation()">
-            <button
-              type="button"
-              class="profile-button"
-              [attr.aria-expanded]="profileOpen()"
-              (click)="profileOpen.set(!profileOpen())"
-            >
-              <span class="avatar">{{ initials() }}</span>
-              <span class="profile-name">
-                {{ auth.user()?.name }}
-                <small>{{ roleLabel() }}</small>
-              </span>
-              <app-icon name="chevron-down" [size]="14" />
-            </button>
-            @if (profileOpen()) {
-              <div class="profile-menu">
-                <button type="button" (click)="showProfile.set(true); profileOpen.set(false)">
-                  <app-icon name="users" [size]="16" /> My profile
-                </button>
-                <button type="button" (click)="resetData()">
-                  <app-icon name="rotate-ccw" [size]="16" /> Reset demo data
-                </button>
-                <button type="button" (click)="auth.logout()">
-                  <app-icon name="log-out" [size]="16" /> Log out
-                </button>
-              </div>
-            }
-          </div>
-        </header>
-        <main><router-outlet /></main>
-      </div>
-    </div>
-
-    @if (showProfile() && auth.user(); as user) {
-      <app-modal heading="My Profile" (closed)="showProfile.set(false)">
-        <dl class="details">
-          <dt>Name</dt>
-          <dd>{{ user.name }}</dd>
-          <dt>Username</dt>
-          <dd>{{ user.username }}</dd>
-          <dt>Role</dt>
-          <dd>{{ roleLabel() }}</dd>
-          <dt>Email</dt>
-          <dd>{{ user.email }}</dd>
-          <dt>Phone</dt>
-          <dd>{{ user.phone }}</dd>
-          <dt>Tenant</dt>
-          <dd>{{ tenantName() }}</dd>
-        </dl>
-      </app-modal>
-    }
-  `,
+  templateUrl: './app-shell.html',
+  styleUrl: './app-shell.scss',
 })
 export class AppShell {
   readonly theme = input<'staff' | 'customer'>('staff');

@@ -1,0 +1,11 @@
+<app-empty-state
+  message="You don't have access to this page. Ask your administrator to assign the module."
+  icon="shield-check"
+>
+  <div class="d-flex gap-2 justify-content-center">
+    @if (permissions.menu().length) {
+      <a class="btn btn-primary" [routerLink]="permissions.homePath()">Go to my home page</a>
+    }
+    <button type="button" class="btn btn-outline-secondary" (click)="auth.logout()">Log out</button>
+  </div>
+</app-empty-state>

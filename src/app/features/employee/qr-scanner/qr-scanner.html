@@ -1,0 +1,55 @@
+<app-page-header
+  heading="QR Scanner"
+  subtitle="Scan the customer's booking code, or type the Booking ID"
+/>
+
+<div class="scanner-layout">
+  <div class="card card-body">
+    <div class="camera">
+      <video #video muted playsinline [hidden]="!scanning()"></video>
+      @if (!scanning()) {
+        <app-icon name="scan-line" [size]="56" />
+      }
+    </div>
+    <div class="d-flex gap-2 flex-wrap mt-3">
+      @if (scanning()) {
+        <button type="button" class="btn btn-outline-danger" (click)="stop()">
+          <app-icon name="camera-off" [size]="16" /> Stop camera
+        </button>
+      } @else {
+        <button type="button" class="btn btn-primary" [disabled]="starting()" (click)="start()">
+          <app-icon name="camera" [size]="16" /> Start camera
+        </button>
+      }
+      <label class="btn btn-outline-secondary">
+        <app-icon name="upload" [size]="16" /> Scan from image
+        <input type="file" accept="image/*" class="visually-hidden" (change)="scanFile($event)" />
+      </label>
+    </div>
+
+    <form class="mt-3" (submit)="$event.preventDefault(); lookup(manual.value)">
+      <label class="form-label" for="manual-id">Booking ID</label>
+      <div class="input-group">
+        <input
+          #manual
+          id="manual-id"
+          class="form-control"
+          placeholder="BK-20261229-AB12C"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-outline-primary">Find</button>
+      </div>
+    </form>
+    @if (error()) {
+      <div class="alert alert-danger mt-3 mb-0" role="alert">{{ error() }}</div>
+    }
+  </div>
+
+  <div class="card card-body">
+    @if (bookingId(); as id) {
+      <app-booking-verification [bookingId]="id" />
+    } @else {
+      <app-empty-state message="Booking details appear here after a scan." icon="qr-code" />
+    }
+  </div>
+</div>

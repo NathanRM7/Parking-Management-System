@@ -1,0 +1,59 @@
+:host {
+  display: block;
+}
+
+.columns {
+  display: flex;
+  gap: 2px;
+  align-items: stretch;
+  height: 210px;
+}
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  .plot {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    border-bottom: 1px solid #c2c2c2;
+  }
+  .bar {
+    width: min(24px, 80%);
+    background: #257de0;
+    border-radius: 4px 4px 0 0;
+  }
+  .value {
+    font-size: 0.75rem;
+  }
+  .axis {
+    font-size: 0.72rem;
+    color: var(--app-muted);
+    margin-top: 0.3rem;
+    white-space: nowrap;
+  }
+  .tip {
+    display: none;
+    position: absolute;
+    top: -0.25rem;
+    background: var(--app-ink);
+    color: #fff;
+    border-radius: 0.3rem;
+    padding: 0.15rem 0.45rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    z-index: 1;
+  }
+  &:hover .tip,
+  &:focus-visible .tip {
+    display: block;
+  }
+  &:hover .bar {
+    filter: brightness(1.12);
+  }
+}

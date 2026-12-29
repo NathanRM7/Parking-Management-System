@@ -1,0 +1,89 @@
+<app-page-header
+  heading="Permissions"
+  [subtitle]="
+    isSuperAdmin()
+      ? 'Assign modules to Admin users'
+      : 'Assign your modules to technicians and customers'
+  "
+/>
+
+<div class="card card-body mb-3">
+  <label class="form-label" for="perm-user">User</label>
+  <app-dropdown
+    inputId="perm-user"
+    class="d-block dropdown-narrow"
+    placeholder="Select a user…"
+    [options]="userOptions()"
+    [value]="userId()"
+    (selected)="userId.set($event)"
+  />
+</div>
+
+@if (target(); as user) {
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0 matrix">
+        <thead>
+          <tr>
+            <th scope="col">Module</th>
+            @for (action of actions; track action) {
+              <th scope="col" class="text-center">{{ label(action) }}</th>
+            }
+            <th scope="col" class="text-center">All</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.module.id) {
+            <tr>
+              <th scope="row">
+                {{ row.module.name }} <small class="text-muted">{{ row.module.section }}</small>
+              </th>
+              @for (action of actions; track action) {
+                <td class="text-center">
+                  @if (row.allowed.includes(action)) {
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      [attr.aria-label]="label(action) + ' ' + row.module.name"
+                      [checked]="has(row.module, action)"
+                      [disabled]="!canEdit()"
+                      (change)="toggle(row.module, action, row.allowed)"
+                    />
+                  } @else {
+                    <span class="text-muted" title="Not applicable">–</span>
+                  }
+                </td>
+              }
+              <td class="text-center">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [attr.aria-label]="'All permissions for ' + row.module.name"
+                  [checked]="hasAll(row.module, row.allowed)"
+                  [disabled]="!canEdit()"
+                  (change)="toggleAll(row.module, row.allowed)"
+                />
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td [attr.colspan]="actions.length + 2">No modules can be assigned to this user.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (canEdit()) {
+      <div class="card-footer form-actions">
+        <span class="me-auto text-muted small"
+          >Unticking View removes the module from their menu.</span
+        >
+        <button type="button" class="btn btn-primary" [disabled]="saving()" (click)="save()">
+          Save Permissions
+        </button>
+      </div>
+    }
+  </div>
+} @else {
+  <app-empty-state message="Choose a user to see their permission matrix." icon="key-round" />
+}

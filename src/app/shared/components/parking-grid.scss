@@ -1,0 +1,90 @@
+:host {
+  display: block;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  list-style: none;
+  padding: 0;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+  }
+}
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid;
+  display: grid;
+  place-items: center;
+}
+.floor-title {
+  text-transform: uppercase;
+  color: var(--app-muted);
+  margin: 0.75rem 0 0.5rem;
+}
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 0.6rem;
+}
+.slot-grid + .slot-grid {
+  margin-top: 0.6rem;
+}
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.6rem 0.25rem;
+  border: 2px solid;
+  border-radius: 0.5rem;
+  color: var(--app-ink);
+  small {
+    font-size: 0.68rem;
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  &.selected {
+    outline: 3px solid var(--app-primary);
+    outline-offset: 2px;
+  }
+}
+/* Bike bays are rounded and narrow-looking, car bays are boxy. */
+.slot-type-bike {
+  border-radius: 1.6rem;
+}
+.slot-available {
+  background: #e9f8eb;
+  border-color: #0aac23;
+}
+.slot-reserved {
+  background: #fef4da;
+  border-color: #fbb315;
+  border-style: dashed !important;
+}
+.slot-occupied {
+  background: #fbe3e3;
+  border-color: #dc3c3d;
+}
+.slot-maintenance {
+  background: repeating-linear-gradient(45deg, #fde8dd 0 6px, #fff 6px 12px);
+  border-color: #f18a59;
+}
+.slot-inactive {
+  background: #ececec;
+  border-color: #9a9a9a;
+  color: #666;
+}
+@media (max-width: 600px) {
+  .slot-grid {
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  }
+}

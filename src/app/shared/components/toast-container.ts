@@ -6,33 +6,8 @@ import { Icon } from './icon';
 @Component({
   selector: 'app-toast-container',
   imports: [Icon],
-  template: `
-    <div class="toasts" aria-live="polite">
-      @for (toast of toasts.toasts(); track toast.id) {
-        <div class="toast-item" popover="manual" [class]="'toast-' + toast.kind" #el>
-          {{ show(el) }}
-          <app-icon
-            [name]="
-              toast.kind === 'success'
-                ? 'circle-check'
-                : toast.kind === 'error'
-                  ? 'circle-alert'
-                  : 'info'
-            "
-          />
-          <span>{{ toast.message }}</span>
-          <button
-            type="button"
-            class="btn-icon"
-            aria-label="Dismiss"
-            (click)="toasts.dismiss(toast.id)"
-          >
-            <app-icon name="x" [size]="14" />
-          </button>
-        </div>
-      }
-    </div>
-  `,
+  templateUrl: './toast-container.html',
+  styleUrl: './toast-container.scss',
 })
 export class ToastContainer {
   protected readonly toasts = inject(ToastService);

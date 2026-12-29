@@ -109,7 +109,7 @@ export const ICON_NAMES = Object.keys(ICONS);
 @Component({
   selector: 'app-icon',
   template: '',
-  styles: ':host { display: inline-flex; flex: none; vertical-align: -0.15em; }',
+  styleUrl: './icon.scss',
   host: { 'aria-hidden': 'true' },
 })
 export class Icon {

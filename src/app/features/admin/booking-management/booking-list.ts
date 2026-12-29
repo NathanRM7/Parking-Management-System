@@ -24,28 +24,7 @@ import { CanDirective } from '../../../shared/directives/can.directive';
 @Component({
   selector: 'app-booking-list',
   imports: [PageHeader, DataTable, Modal, BookingConfirmation, Icon, CanDirective, RouterLink],
-  template: `
-    <app-page-header heading="Bookings" subtitle="All bookings at your locations">
-      <a *appCan="['bookings', 'add']" class="btn btn-primary" routerLink="/admin/bookings/new">
-        <app-icon name="plus" [size]="16" /> New Booking
-      </a>
-    </app-page-header>
-
-    <app-data-table
-      [rows]="service.visible()"
-      [columns]="columns"
-      [actions]="actions()"
-      [loading]="store.loading()"
-      [exportName]="permissions.can('bookings', 'export') ? 'bookings' : ''"
-      (action)="handle($event)"
-    />
-
-    @if (viewing(); as booking) {
-      <app-modal heading="Booking Details" [wide]="true" (closed)="viewingId.set(null)">
-        <app-booking-confirmation [booking]="booking" />
-      </app-modal>
-    }
-  `,
+  templateUrl: './booking-list.html',
 })
 export class BookingList {
   protected readonly service = inject(BookingService);

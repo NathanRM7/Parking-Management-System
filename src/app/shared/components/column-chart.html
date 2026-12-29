@@ -1,0 +1,35 @@
+<div class="card chart-card">
+  <div class="chart-head">
+    <h3>{{ heading() }}</h3>
+    <button type="button" class="btn btn-link btn-sm" (click)="table.set(!table())">
+      {{ table() ? 'Show chart' : 'Show table' }}
+    </button>
+  </div>
+  @if (table()) {
+    <table class="table table-sm mb-0">
+      <tbody>
+        @for (p of points(); track p.label) {
+          <tr>
+            <th scope="row">{{ p.label }}</th>
+            <td class="text-end">{{ p.value }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <div class="columns">
+      @for (p of points(); track p.label) {
+        <div class="column" tabindex="0" [attr.aria-label]="p.label + ': ' + p.value">
+          <span class="tip">{{ p.label }}: {{ p.value }}</span>
+          <div class="plot">
+            @if (p.value === max() || $last) {
+              <span class="value">{{ p.value }}</span>
+            }
+            <div class="bar" [style.height.%]="(p.value / max()) * 85"></div>
+          </div>
+          <span class="axis">{{ p.label }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>
