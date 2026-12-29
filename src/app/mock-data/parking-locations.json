@@ -1,0 +1,5 @@
+[
+  {"id":"loc-1","tenantId":"ten-1","subTenantId":null,"name":"Metro Mall Basement","address":"12 Anna Salai, Chennai","contactPerson":"Priya Raman","email":"loc-1@parking.example","phone":"9789012345","totalCapacity":30,"requiresApproval":false,"status":"ACTIVE"},
+  {"id":"loc-2","tenantId":"ten-1","subTenantId":"sub-1","name":"Food Court Open Lot","address":"14 Anna Salai, Chennai","contactPerson":"Ravi Kumar","email":"loc-2@parking.example","phone":"9789012345","totalCapacity":16,"requiresApproval":false,"status":"ACTIVE"},
+  {"id":"loc-3","tenantId":"ten-2","subTenantId":null,"name":"Tech Park Tower A","address":"44 OMR, Chennai","contactPerson":"Arjun Mehta","email":"loc-3@parking.example","phone":"9789012345","totalCapacity":24,"requiresApproval":true,"status":"ACTIVE"}
+]

@@ -1,0 +1,218 @@
+<app-page-header
+  [heading]="confirmed() ? 'Booking Confirmation' : 'Book a Parking Slot'"
+  [subtitle]="
+    confirmed() ? 'Show this QR code at the gate' : 'Choose a time, pick a free slot, confirm'
+  "
+/>
+
+@if (confirmed(); as booking) {
+  <div class="card card-body">
+    <app-booking-confirmation [booking]="booking" [autoSend]="true">
+      <a
+        class="btn btn-light"
+        [routerLink]="isCustomer() ? '/customer/history' : '/admin/bookings'"
+      >
+        View bookings
+      </a>
+      <button type="button" class="btn btn-primary" (click)="another()">New booking</button>
+    </app-booking-confirmation>
+  </div>
+} @else if (!locationId()) {
+  <app-empty-state message="No parking location is open for booking." icon="map-pin" />
+} @else {
+  <div class="booking-layout">
+    <div class="d-grid gap-3 align-content-start">
+      <section class="card card-body">
+        <h3>1. Where and when</h3>
+        <div class="form-grid">
+          <div class="field full">
+            <label class="form-label" for="b-location">Parking Location</label>
+            <app-dropdown
+              inputId="b-location"
+              [options]="locationOptions()"
+              [value]="locationId()"
+              (selected)="locationId.set($event); slotId.set('')"
+            />
+          </div>
+          <div class="field full">
+            <span class="form-label d-block">Vehicle Type</span>
+            <div class="btn-group" role="group" aria-label="Vehicle type">
+              @for (item of types; track item) {
+                <button
+                  type="button"
+                  class="btn"
+                  [class]="vehicleType() === item ? 'btn-primary' : 'btn-outline-primary'"
+                  [attr.aria-pressed]="vehicleType() === item"
+                  (click)="vehicleType.set(item); slotId.set('')"
+                >
+                  <app-icon [name]="item === 'BIKE' ? 'bike' : 'car'" />
+                  {{ item === 'BIKE' ? 'Bike' : 'Car' }}
+                </button>
+              }
+            </div>
+          </div>
+          <div class="field">
+            <label class="form-label" for="b-date">Booking Date</label>
+            <input
+              id="b-date"
+              type="date"
+              class="form-control"
+              [min]="today"
+              [value]="date()"
+              (change)="date.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label class="form-label" for="b-time">Entry Time</label>
+            <input
+              id="b-time"
+              type="time"
+              class="form-control"
+              [class.is-invalid]="inPast()"
+              [value]="time()"
+              (change)="time.set($any($event.target).value)"
+            />
+            @if (inPast()) {
+              <div class="field-error">The entry time is in the past.</div>
+            }
+          </div>
+          <div class="field">
+            <label class="form-label" for="b-duration">Duration</label>
+            <app-dropdown
+              inputId="b-duration"
+              [options]="durations()"
+              [value]="'' + hours()"
+              (selected)="hours.set(+$event)"
+            />
+          </div>
+          <div class="field">
+            <span class="form-label d-block">Expected Exit Time</span>
+            <output class="form-control-plaintext">{{
+              window() ? (window()!.end.toISOString() | dateTime) : '—'
+            }}</output>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-body">
+        <h3>
+          2. Pick a slot <small class="text-muted">{{ freeCount() }} available</small>
+        </h3>
+        <app-parking-grid
+          [slots]="grid()"
+          [availableOnly]="true"
+          [selectedId]="selected()?.slot?.id ?? null"
+          (slotClick)="slotId.set($event.slot.id)"
+        />
+      </section>
+    </div>
+
+    <div class="d-grid gap-3 align-content-start">
+      <section class="card card-body">
+        <h3>3. Customer details</h3>
+        @if (!isCustomer()) {
+          <div class="mb-3">
+            <label class="form-label" for="b-customer">Existing customer</label>
+            <app-dropdown
+              inputId="b-customer"
+              placeholder="Walk-in customer"
+              [options]="customerOptions()"
+              [value]="customerId()"
+              (selected)="fill($event)"
+            />
+          </div>
+        }
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate id="booking-form">
+          <div class="mb-2">
+            <label class="form-label" for="b-name">Name</label>
+            <input
+              id="b-name"
+              class="form-control"
+              formControlName="customerName"
+              [class.is-invalid]="invalid('customerName')"
+            />
+            @if (invalid('customerName')) {
+              <div class="field-error">Name is required.</div>
+            }
+          </div>
+          <div class="mb-2">
+            <label class="form-label" for="b-phone">Phone Number</label>
+            <input
+              id="b-phone"
+              type="tel"
+              class="form-control"
+              formControlName="customerPhone"
+              [class.is-invalid]="invalid('customerPhone')"
+            />
+            @if (invalid('customerPhone')) {
+              <div class="field-error">Enter a valid phone number.</div>
+            }
+          </div>
+          <div class="mb-2">
+            <label class="form-label" for="b-email">Email</label>
+            <input
+              id="b-email"
+              type="email"
+              class="form-control"
+              formControlName="customerEmail"
+              [class.is-invalid]="invalid('customerEmail')"
+            />
+            @if (invalid('customerEmail')) {
+              <div class="field-error">Enter a valid email address.</div>
+            }
+          </div>
+          <div>
+            <label class="form-label" for="b-vehicle">Vehicle Number</label>
+            <input
+              id="b-vehicle"
+              class="form-control text-uppercase"
+              formControlName="vehicleNumber"
+              [class.is-invalid]="invalid('vehicleNumber')"
+            />
+            @if (invalid('vehicleNumber')) {
+              <div class="field-error">Enter the vehicle registration number.</div>
+            }
+          </div>
+        </form>
+      </section>
+
+      <section class="card card-body">
+        <h3>Pricing</h3>
+        <table class="table table-sm">
+          <tbody>
+            @for (slab of pricing.activeSlabs(); track slab.id) {
+              <tr [class.table-primary]="slab.durationHours === quote()?.slabHours">
+                <td>Up to {{ slab.durationHours }} h</td>
+                <td class="text-end">{{ slab.amount | money }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (quote(); as q) {
+          <dl class="details">
+            <dt>Slot</dt>
+            <dd>{{ selected()?.slot?.slotNumber ?? 'Not selected' }}</dd>
+            <dt>Duration</dt>
+            <dd>{{ q.requestedHours }} h, billed as the {{ q.slabHours }} h slab</dd>
+            <dt>Total Amount</dt>
+            <dd class="total">{{ q.amount | money }}</dd>
+          </dl>
+        } @else {
+          <p class="text-danger">No pricing is configured for this duration.</p>
+        }
+        @if (canBook()) {
+          <button
+            type="submit"
+            form="booking-form"
+            class="btn btn-primary w-100"
+            [disabled]="submitting() || !selected() || !quote() || inPast()"
+          >
+            {{ submitting() ? 'Booking…' : 'Confirm Booking' }}
+          </button>
+        } @else {
+          <p class="text-muted mb-0">You do not have permission to create bookings.</p>
+        }
+      </section>
+    </div>
+  </div>
+}

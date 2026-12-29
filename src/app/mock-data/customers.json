@@ -1,0 +1,4 @@
+[
+  {"id":"cus-1","userId":"usr-cus1","vehicleNumber":"TN01AB1234","address":"T. Nagar, Chennai","locationIds":["loc-1","loc-2"]},
+  {"id":"cus-2","userId":"usr-cus2","vehicleNumber":"TN09CD5678","address":"Adyar, Chennai","locationIds":["loc-1"]}
+]

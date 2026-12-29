@@ -1,0 +1,6 @@
+[
+  {"id":"slab-1","durationHours":1,"amount":50,"isActive":true},
+  {"id":"slab-2","durationHours":2,"amount":100,"isActive":true},
+  {"id":"slab-4","durationHours":4,"amount":250,"isActive":true},
+  {"id":"slab-8","durationHours":8,"amount":600,"isActive":true}
+]

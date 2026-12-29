@@ -1,0 +1,4 @@
+[
+  {"id":"emp-1","userId":"usr-emp1","employeeCode":"EMP001","designation":"Parking Technician","locationIds":["loc-1","loc-2"]},
+  {"id":"emp-2","userId":"usr-emp2","employeeCode":"EMP002","designation":"Gate Attendant","locationIds":["loc-3"]}
+]

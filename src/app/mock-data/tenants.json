@@ -1,0 +1,5 @@
+[
+  {"id":"ten-1","name":"Metro Mall Group","code":"METRO","address":"12 Anna Salai, Chennai","contactPerson":"Priya Raman","contactPersonEmail":"priya@metro.example","contactPersonPhone":"9840012345","email":"info@metro.example","contactNumber":"9840012340","status":"ACTIVE"},
+  {"id":"ten-2","name":"Tech Park Holdings","code":"TPH","address":"44 OMR, Chennai","contactPerson":"Arjun Mehta","contactPersonEmail":"arjun@tph.example","contactPersonPhone":"9840023456","email":"info@tph.example","contactNumber":"9840023450","status":"ACTIVE"},
+  {"id":"ten-3","name":"City Hospital Trust","code":"CHT","address":"8 MG Road, Bengaluru","contactPerson":"Kavya Iyer","contactPersonEmail":"kavya@cht.example","contactPersonPhone":"9840034567","email":"info@cht.example","contactNumber":"9840034560","status":"INACTIVE"}
+]

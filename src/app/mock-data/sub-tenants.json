@@ -1,0 +1,5 @@
+[
+  {"id":"sub-1","tenantId":"ten-1","name":"Metro Food Court","address":"Level 3, 12 Anna Salai, Chennai","contactPerson":"Ravi Kumar","contactPersonEmail":"ravi@sub.example","contactPersonPhone":"9884011223","email":"sub-1@sub.example","phone":"0442345678","division":"Food & Beverage","status":"ACTIVE"},
+  {"id":"sub-2","tenantId":"ten-1","name":"Metro Cinemas","address":"Level 4, 12 Anna Salai, Chennai","contactPerson":"Sneha Nair","contactPersonEmail":"sneha@sub.example","contactPersonPhone":"9884011223","email":"sub-2@sub.example","phone":"0442345678","division":"","status":"ACTIVE"},
+  {"id":"sub-3","tenantId":"ten-2","name":"Orbit Software","address":"Tower B, 44 OMR, Chennai","contactPerson":"Imran Ali","contactPersonEmail":"imran@sub.example","contactPersonPhone":"9884011223","email":"sub-3@sub.example","phone":"0442345678","division":"Engineering","status":"ACTIVE"}
+]

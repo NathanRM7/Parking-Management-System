@@ -1,0 +1,9 @@
+[
+  {"id":"usr-sa","name":"Sathish Super","username":"superadmin","password":"Super@123","email":"superadmin@parking.example","phone":"9876500000","role":"SUPER_ADMIN","tenantId":null,"status":"ACTIVE"},
+  {"id":"usr-ad1","name":"Anita Admin","username":"admin","password":"Admin@123","email":"admin@parking.example","phone":"9876500000","role":"ADMIN","tenantId":"ten-1","status":"ACTIVE"},
+  {"id":"usr-ad2","name":"Deepak Admin","username":"admin2","password":"Admin@123","email":"admin2@parking.example","phone":"9876500000","role":"ADMIN","tenantId":"ten-2","status":"ACTIVE"},
+  {"id":"usr-emp1","name":"Thomas Technician","username":"tech","password":"Tech@123","email":"tech@parking.example","phone":"9876500000","role":"TECHNICIAN","tenantId":"ten-1","status":"ACTIVE"},
+  {"id":"usr-emp2","name":"Meena Attendant","username":"tech2","password":"Tech@123","email":"tech2@parking.example","phone":"9876500000","role":"TECHNICIAN","tenantId":"ten-2","status":"ACTIVE"},
+  {"id":"usr-cus1","name":"Chitra Customer","username":"customer","password":"Customer@123","email":"customer@parking.example","phone":"9876500000","role":"CUSTOMER","tenantId":"ten-1","status":"ACTIVE"},
+  {"id":"usr-cus2","name":"Vikram Singh","username":"customer2","password":"Customer@123","email":"customer2@parking.example","phone":"9876500000","role":"CUSTOMER","tenantId":"ten-1","status":"ACTIVE"}
+]
