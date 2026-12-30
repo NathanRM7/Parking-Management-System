@@ -6,13 +6,13 @@ import { DataStore } from '../data/data-store';
 import { Role } from '../models';
 import { PermissionService } from '../services/permission.service';
 
-/** Requires a session and waits for data before any protected page renders. */
+/** Requires a session and waits for the menu and permission data. */
 export const authGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
   if (!auth.isLoggedIn()) return router.parseUrl('/login');
   return inject(DataStore)
-    .ensureLoaded()
+    .ensureSession()
     .pipe(
       map(() => {
         if (auth.user()?.status === 'ACTIVE') return true;

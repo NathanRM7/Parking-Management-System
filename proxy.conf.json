@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "https://pxs71mtg-7251.inc1.devtunnels.ms",
+    "secure": true,
+    "changeOrigin": true
+  }
+}

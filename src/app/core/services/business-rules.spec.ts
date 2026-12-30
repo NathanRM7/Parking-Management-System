@@ -7,7 +7,7 @@ import { AuthService } from '../auth/auth.service';
 import { DataProvider } from '../data/data-provider';
 import { DataStore } from '../data/data-store';
 import { MockDataProvider } from '../data/mock-data-provider';
-import { CreateBookingRequest } from '../models';
+import { CreateBookingRequest, CollectionName } from '../models';
 import { BookingService } from './booking.service';
 import { ParkingLocationService } from './parking-location.service';
 import { ParkingSlotService } from './parking-slot.service';
@@ -19,9 +19,23 @@ environment.mockLatencyMs = 0;
 
 const run = <T>(work: Observable<T>): Promise<T> => firstValueFrom(work);
 
+const EVERYTHING: CollectionName[] = [
+  'users',
+  'tenants',
+  'subTenants',
+  'locations',
+  'slots',
+  'modules',
+  'permissions',
+  'bookings',
+  'pricing',
+  'employees',
+  'customers',
+];
+
 async function signIn(username: string, password: string): Promise<void> {
   await run(TestBed.inject(AuthService).login({ username, password }));
-  await run(TestBed.inject(DataStore).ensureLoaded());
+  await run(TestBed.inject(DataStore).load(EVERYTHING));
 }
 
 const inHours = (hours: number): string => new Date(Date.now() + hours * 3_600_000).toISOString();

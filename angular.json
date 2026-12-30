@@ -72,7 +72,8 @@
               "buildTarget": "parking-management:build:production"
             },
             "development": {
-              "buildTarget": "parking-management:build:development"
+              "buildTarget": "parking-management:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

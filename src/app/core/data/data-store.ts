@@ -1,7 +1,10 @@
-import { Injectable, Signal, WritableSignal, inject, signal } from '@angular/core';
-import { Observable, finalize, forkJoin, map, of, shareReplay, tap } from 'rxjs';
+import { Injectable, Signal, WritableSignal, computed, inject, signal } from '@angular/core';
+import { Observable, defer, finalize, forkJoin, map, of, shareReplay, tap } from 'rxjs';
 import { CollectionMap, CollectionName } from '../models';
 import { DataProvider } from './data-provider';
+
+/** Needed on every page. */
+const SESSION: readonly CollectionName[] = ['users', 'modules', 'permissions', 'tenants'];
 
 type State = { [K in CollectionName]: WritableSignal<CollectionMap[K][]> };
 
@@ -24,32 +27,36 @@ const createState = (): State => ({
 export class DataStore {
   private readonly provider = inject(DataProvider);
   private readonly state = createState();
-  private loaded = false;
+  private sessionLoaded = false;
+  private justLoaded = new Set<CollectionName>();
   private pending: Observable<void> | null = null;
 
-  readonly loading = signal(false);
+  private readonly active = signal(0);
+  readonly loading = computed(() => this.active() > 0);
 
   select<K extends CollectionName>(name: K): Signal<CollectionMap[K][]> {
     return (this.state[name] as WritableSignal<CollectionMap[K][]>).asReadonly();
   }
 
-  /** Loads every collection once; route guards wait on this. */
-  ensureLoaded(): Observable<void> {
-    if (this.loaded) return of(undefined);
-    if (this.pending) return this.pending;
-    this.loading.set(true);
-    const names = Object.keys(this.state) as CollectionName[];
-    this.pending = forkJoin(names.map((n) => this.fetch(n))).pipe(
-      map(() => {
-        this.loaded = true;
+  /** Loads what the menu, permission checks and top bar need, once per sign-in. */
+  ensureSession(): Observable<void> {
+    if (this.sessionLoaded) return of(undefined);
+    return (this.pending ??= this.fetchAll(SESSION).pipe(
+      tap(() => {
+        this.sessionLoaded = true;
+        this.justLoaded = new Set(SESSION);
       }),
-      finalize(() => {
-        this.pending = null;
-        this.loading.set(false);
-      }),
+      finalize(() => (this.pending = null)),
       shareReplay({ bufferSize: 1, refCount: false }),
-    );
-    return this.pending;
+    ));
+  }
+
+  /** Fetches the given collections afresh. Each screen asks for its own when it opens. */
+  load(names: readonly CollectionName[]): Observable<void> {
+    // Right after sign-in, do not request the session collections a second time.
+    const wanted = names.filter((n) => !this.justLoaded.has(n));
+    this.justLoaded.clear();
+    return this.fetchAll(wanted);
   }
 
   create<K extends CollectionName>(
@@ -84,14 +91,27 @@ export class DataStore {
     );
   }
 
-  /** Drops the cache, e.g. on login/logout when the server would return different data. */
+  /** Empties the cache on login/logout, so one user never sees what another loaded. */
   clear(): void {
-    this.loaded = false;
+    this.sessionLoaded = false;
+    this.justLoaded.clear();
+    for (const name of Object.keys(this.state) as CollectionName[]) this.writable(name).set([]);
   }
 
   resetDemoData(): void {
     this.provider.reset();
     this.clear();
+  }
+
+  private fetchAll(names: readonly CollectionName[]): Observable<void> {
+    if (!names.length) return of(undefined);
+    return defer(() => {
+      this.active.update((n) => n + 1);
+      return forkJoin(names.map((n) => this.fetch(n))).pipe(
+        map(() => undefined),
+        finalize(() => this.active.update((n) => n - 1)),
+      );
+    });
   }
 
   private fetch<K extends CollectionName>(name: K): Observable<void> {

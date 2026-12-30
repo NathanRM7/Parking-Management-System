@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { environment } from '../../environments/environment';
 import { AuthService } from '../core/auth/auth.service';
 import { DataStore } from '../core/data/data-store';
 import { ROLE_LABELS } from '../core/models';
@@ -24,6 +25,7 @@ export class AppShell {
   readonly theme = input<'staff' | 'customer'>('staff');
 
   protected readonly auth = inject(AuthService);
+  protected readonly useMockData = environment.useMockData;
   protected readonly permissions = inject(PermissionService);
   private readonly tenants = inject(TenantService);
   private readonly store = inject(DataStore);

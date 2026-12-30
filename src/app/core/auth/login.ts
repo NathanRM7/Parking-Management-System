@@ -19,15 +19,17 @@ export class Login {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
-  protected readonly demo = environment.useMockData
-    ? users
-        .filter((u) => DEMO_USERNAMES.includes(u.username))
-        .map((u) => ({
-          username: u.username,
-          password: u.password,
-          label: ROLE_LABELS[u.role as Role],
-        }))
-    : [];
+  // The API seeds the same demo accounts in Development.
+  protected readonly demo =
+    !environment.production || environment.useMockData
+      ? users
+          .filter((u) => DEMO_USERNAMES.includes(u.username))
+          .map((u) => ({
+            username: u.username,
+            password: u.password,
+            label: ROLE_LABELS[u.role as Role],
+          }))
+      : [];
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     username: ['', Validators.required],

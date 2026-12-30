@@ -44,9 +44,11 @@
             <button type="button" (click)="showProfile.set(true); profileOpen.set(false)">
               <app-icon name="users" [size]="16" /> My profile
             </button>
-            <button type="button" (click)="resetData()">
-              <app-icon name="rotate-ccw" [size]="16" /> Reset demo data
-            </button>
+            @if (useMockData) {
+              <button type="button" (click)="resetData()">
+                <app-icon name="rotate-ccw" [size]="16" /> Reset demo data
+              </button>
+            }
             <button type="button" (click)="auth.logout()">
               <app-icon name="log-out" [size]="16" /> Log out
             </button>
